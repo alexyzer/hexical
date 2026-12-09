@@ -50,4 +50,21 @@ class SpeckEntity(entityType: EntityType<out SpeckEntity>, world: World) : BaseS
 			this.clientVerts = PatternUtils.getNormalizedStrokes(HexPattern.fromNBT(raw))
 		}
 	}
+
+    /*AI SLOP PAST THIS POINT*/
+
+    var prevClientRoll: Float = 0f
+    var prevClientSize: Float = 1f
+    var prevClientThickness: Float = 1f
+
+    override fun tick() {
+        if (this.world.isClient) {
+            this.prevClientRoll = this.clientRoll
+            this.prevClientSize = this.clientSize
+            this.prevClientThickness = this.clientThickness
+        }
+
+        super.tick()
+    }
+
 }
